@@ -1,6 +1,8 @@
 import {
     loginUser,
-    verifySuccessfulLogin
+    verifySuccessfulLogin,
+    verifyLoginError,
+    attemptLoginWithoutCredentials
 } from '../actions/loginActions';
 
 describe('Login functionality', () => {
@@ -16,15 +18,32 @@ describe('Login functionality', () => {
         verifySuccessfulLogin();
     });
 
-    it('should display an error when invalid credentials are provided', () => {
+   it('should display an error when invalid credentials are provided', () => {
     loginUser({
         username: 'invalid_user',
         password: 'wrong_password'
     });
 
-    cy.get('[data-test="error"]')
-        .should('be.visible')
-        .and('contain.text', 'Username and password do not match');
+    verifyLoginError(
+        'Username and password do not match'
+    );
+});
+
+it('should prevent a locked-out user from logging in', () => {
+    loginUser({
+        username: 'locked_out_user',
+        password: 'secret_sauce'
+    });
+
+    verifyLoginError(
+        'Sorry, this user has been locked out.'
+    );
+});
+
+it('should display an error when login fields are empty', () => {
+    attemptLoginWithoutCredentials();
+
+    verifyLoginError('Username is required');
 });
 
 });

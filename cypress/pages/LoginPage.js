@@ -20,6 +20,14 @@ class LoginPage {
         cy.url().should('include', '/inventory.html');
     }
 
+    verifyLoginError(expectedMessage) {
+    cy.get('[data-test="error"]')
+        .should('be.visible')
+        .and('contain.text', expectedMessage);
+}
+clickLoginWithoutEnteringCredentials() {
+    cy.get('[data-test="login-button"]').click();
+}
 }
 
 export default LoginPage;

@@ -12,3 +12,12 @@ export const loginUser = (user) => {
 export const verifySuccessfulLogin = () => {
     loginPage.verifySuccessfulLogin();
 };
+
+export const verifyLoginError = (expectedMessage) => {
+    loginPage.verifyLoginError(expectedMessage);
+};
+
+export const attemptLoginWithoutCredentials = () => {
+    loginPage.visit();
+    loginPage.clickLoginWithoutEnteringCredentials();
+};
