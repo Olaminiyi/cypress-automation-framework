@@ -19,11 +19,11 @@ reporterOptions: {
     html: false,
     json: true,
 },
-
-    specPattern: [
-      'cypress/e2e/**/*.cy.js',
-      'cypress/e2e/**/*.feature',
-    ],
+   specPattern: [
+    'cypress/e2e/**/*.cy.js',
+    'cypress/e2e/**/*.feature',
+    'cypress/api/**/*.cy.js',
+],
 
     supportFile: 'cypress/support/e2e.js',
 
