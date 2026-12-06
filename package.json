@@ -3,11 +3,13 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "cy:open": "cypress open",
-    "cy:run": "cypress run",
-    "cy:chrome": "cypress run --browser chrome",
-    "test": "cypress run"
-  },
+  "cy:open": "cypress open",
+  "cy:run": "cypress run",
+  "cy:chrome": "cypress run --browser chrome",
+  "cy:report:merge": "mochawesome-merge cypress/reports/*.json -o cypress/reports/merged-report.json",
+  "cy:report:generate": "marge cypress/reports/merged-report.json -f test-report -o cypress/reports/html",
+  "test": "npm run cy:chrome && npm run cy:report:merge && npm run cy:report:generate"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -15,12 +17,15 @@
   "devDependencies": {
     "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
     "@cypress/webpack-preprocessor": "^8.0.0",
-    "cypress": "^14.5.4",
+    "cypress": "^16.3.0",
+    "mochawesome": "^8.1.1",
+    "mochawesome-merge": "^5.1.1",
+    "mochawesome-report-generator": "^6.3.2",
     "webpack": "^5.113.0"
   },
- "cypress-cucumber-preprocessor": {
-  "stepDefinitions": [
-    "cypress/e2e/step_definitions/**/*.js"
-  ]
-}
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": [
+      "cypress/e2e/step_definitions/**/*.js"
+    ]
+  }
 }

@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-06T17:44:16.926Z",
+    "end": "2026-12-06T17:44:18.826Z",
+    "duration": 1900,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "3b3fa84c-bcec-4546-aebe-3b27b1a7d545",
+      "title": "",
+      "fullFile": "cypress/e2e/complete-purchase.cy.js",
+      "file": "cypress/e2e/complete-purchase.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "1f413605-6585-463a-aad0-ec5d7f898aec",
+          "title": "E-commerce purchase journey",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should allow a customer to log in and complete a purchase",
+              "fullTitle": "E-commerce purchase journey should allow a customer to log in and complete a purchase",
+              "timedOut": null,
+              "duration": 1857,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Log in\n        cy.login(user);\n        // Select product\n        (0,_actions_productActions__WEBPACK_IMPORTED_MODULE_0__.selectProduct)(product);\n        // Add product to cart\n        (0,_actions_cartActions__WEBPACK_IMPORTED_MODULE_1__.addToCart)(product);\n        (0,_actions_cartActions__WEBPACK_IMPORTED_MODULE_1__.viewCart)();\n        // Complete checkout\n        (0,_actions_checkoutActions__WEBPACK_IMPORTED_MODULE_2__.completeCheckout)(delivery);\n        // Finish order\n        (0,_actions_checkoutActions__WEBPACK_IMPORTED_MODULE_2__.finishOrder)();\n        // Verify order confirmation\n        cy.contains('Thank you for your order!')\n            .should('be.visible');",
+              "err": {},
+              "uuid": "fd65d894-ac9e-44ec-9fb9-a8eb25e33ff5",
+              "parentUUID": "1f413605-6585-463a-aad0-ec5d7f898aec",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "fd65d894-ac9e-44ec-9fb9-a8eb25e33ff5"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1857,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

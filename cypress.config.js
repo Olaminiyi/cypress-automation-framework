@@ -9,6 +9,15 @@ module.exports = defineConfig({
   e2e: {
     baseUrl: 'https://www.saucedemo.com',
 
+    reporter: 'mochawesome',
+
+reporterOptions: {
+    reportDir: 'cypress/reports',
+    overwrite: false,
+    html: false,
+    json: true,
+},
+
     specPattern: [
       'cypress/e2e/**/*.cy.js',
       'cypress/e2e/**/*.feature',
