@@ -5,6 +5,7 @@ node_modules/
 # Cypress generated files
 cypress/screenshots/
 cypress/videos/
+cypress/reports/
 
 # Environment variables and secrets
 .env
@@ -12,3 +13,5 @@ cypress/videos/
 
 # Operating system files
 .DS_Store
+
+
