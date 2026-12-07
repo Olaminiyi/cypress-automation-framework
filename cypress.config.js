@@ -9,6 +9,10 @@ module.exports = defineConfig({
   e2e: {
     baseUrl: 'https://www.saucedemo.com',
 
+    expose: {
+    apiUrl: 'https://dummyjson.com'
+},
+
     screenshotOnRunFailure: true,
 
     reporter: 'mochawesome',

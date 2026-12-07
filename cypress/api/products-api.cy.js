@@ -1,15 +1,16 @@
+import { apiRequest } from './utils/apiHelper';
 
 describe('Products API Tests', () => {
 
     it('should retrieve a product successfully', () => {
 
-        cy.request({
-            method: 'GET',
-            url: 'https://dummyjson.com/products/1'
-        }).then((response) => {
+        apiRequest('GET', '/products/1')
+        .then((response) => {
 
             // Verify HTTP response
             expect(response.status).to.equal(200);
+            expect(response.headers['content-type']).to.include('application/json');
+            expect(response.duration).to.be.lessThan(2000);
 
             // Verify product details
             expect(response.body).to.have.property('id', 1);
@@ -24,5 +25,98 @@ describe('Products API Tests', () => {
         });
 
     });
+
+
+it('should return 404 when a product does not exist', () => {
+
+   apiRequest('GET', '/products/999999', null, {
+    failOnStatusCode: false
+})
+   .then((response) => {
+        expect(response.status).to.equal(404);
+    });
+});
+
+
+it('should create a new product successfully', () => {
+
+    apiRequest('POST', '/products/add', { title: 'Automation Test Laptop', 
+        price: 1500, 
+        category: 'laptops' })
+    .then((response) => {
+
+        expect(response.status).to.equal(201);
+
+        expect(response.body).to.have.property(
+            'title',
+            'Automation Test Laptop'
+        );
+
+        expect(response.body).to.have.property('price', 1500);
+
+        expect(response.body).to.have.property('id');
+
+    });
+
+});
+
+
+it('should update an existing product successfully', () => {
+
+    apiRequest('PUT', '/products/1', { 
+        title: 'Updated Automation Laptop', 
+        price: 1800 })
+        .then((response) => {
+
+        expect(response.status).to.equal(200);
+
+        expect(response.body).to.have.property(
+            'title',
+            'Updated Automation Laptop'
+        );
+
+        expect(response.body).to.have.property('price', 1800);
+
+        expect(response.body).to.have.property('id', 1);
+
+    });
+
+});
+
+
+it('should partially update an existing product successfully', () => {
+
+    apiRequest('PATCH', '/products/1', { 
+        price: 2000 })
+    .then((response) => {
+
+        expect(response.status).to.equal(200);
+
+        expect(response.body).to.have.property('id', 1);
+
+        expect(response.body).to.have.property('price', 2000);
+
+        expect(response.body).to.have.property('title');
+
+    });
+
+});
+
+
+it('should delete an existing product successfully', () => {
+
+    apiRequest('DELETE', '/products/1')
+    .then((response) => {
+
+        expect(response.status).to.equal(200);
+
+        expect(response.body).to.have.property('id', 1);
+
+        expect(response.body).to.have.property('isDeleted', true);
+
+    });
+
+});
+
 
 });
