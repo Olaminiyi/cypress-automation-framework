@@ -1,10 +1,11 @@
 import { apiRequest } from './utils/apiHelper';
+import { API_ENDPOINTS } from './utils/apiEndpoints';
 
 describe('Products API Tests', () => {
 
     it('should retrieve a product successfully', () => {
 
-        apiRequest('GET', '/products/1')
+        apiRequest('GET', API_ENDPOINTS.SINGLE_PRODUCT(1))
         .then((response) => {
 
             // Verify HTTP response
@@ -29,7 +30,7 @@ describe('Products API Tests', () => {
 
 it('should return 404 when a product does not exist', () => {
 
-   apiRequest('GET', '/products/999999', null, {
+   apiRequest('GET', API_ENDPOINTS.SINGLE_PRODUCT(999999), null, {
     failOnStatusCode: false
 })
    .then((response) => {
@@ -40,7 +41,7 @@ it('should return 404 when a product does not exist', () => {
 
 it('should create a new product successfully', () => {
 
-    apiRequest('POST', '/products/add', { title: 'Automation Test Laptop', 
+    apiRequest('POST', API_ENDPOINTS.ADD_PRODUCT, { title: 'Automation Test Laptop', 
         price: 1500, 
         category: 'laptops' })
     .then((response) => {
@@ -63,7 +64,7 @@ it('should create a new product successfully', () => {
 
 it('should update an existing product successfully', () => {
 
-    apiRequest('PUT', '/products/1', { 
+    apiRequest('PUT', API_ENDPOINTS.SINGLE_PRODUCT(1), { 
         title: 'Updated Automation Laptop', 
         price: 1800 })
         .then((response) => {
@@ -86,7 +87,7 @@ it('should update an existing product successfully', () => {
 
 it('should partially update an existing product successfully', () => {
 
-    apiRequest('PATCH', '/products/1', { 
+    apiRequest('PATCH', API_ENDPOINTS.SINGLE_PRODUCT(1), { 
         price: 2000 })
     .then((response) => {
 
@@ -105,7 +106,7 @@ it('should partially update an existing product successfully', () => {
 
 it('should delete an existing product successfully', () => {
 
-    apiRequest('DELETE', '/products/1')
+    apiRequest('DELETE', API_ENDPOINTS.SINGLE_PRODUCT(1))
     .then((response) => {
 
         expect(response.status).to.equal(200);
