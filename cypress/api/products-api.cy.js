@@ -1,5 +1,10 @@
 import { apiRequest } from './utils/apiHelper';
 import { API_ENDPOINTS } from './utils/apiEndpoints';
+import {
+    validateStatusCode,
+    validateContentType,
+    validateResponseTime
+} from './utils/apiValidators';
 
 describe('Products API Tests', () => {
 
@@ -9,9 +14,13 @@ describe('Products API Tests', () => {
         .then((response) => {
 
             // Verify HTTP response
-            expect(response.status).to.equal(200);
-            expect(response.headers['content-type']).to.include('application/json');
-            expect(response.duration).to.be.lessThan(2000);
+           // expect(response.status).to.equal(200);
+           // expect(response.headers['content-type']).to.include('application/json');
+           // expect(response.duration).to.be.lessThan(2000);
+           
+           validateStatusCode(response, 200);
+           validateContentType(response);
+           validateResponseTime(response);
 
             // Verify product details
             expect(response.body).to.have.property('id', 1);
@@ -118,6 +127,66 @@ it('should delete an existing product successfully', () => {
     });
 
 });
+it('should search for products using a search query', () => {
 
+    apiRequest('GET', API_ENDPOINTS.PRODUCT_SEARCH, null, {
+        params: {
+            q: 'phone'
+        }
+    }).then((response) => {
+
+        validateStatusCode(response, 200);
+
+        expect(response.body).to.have.property('products');
+        expect(response.body.products).to.be.an('array');
+        expect(response.body.products.length).to.be.greaterThan(0);
+
+        response.body.products.forEach((product) => {
+            expect(product).to.have.property('id');
+             expect(product).to.have.property('title');
+        });
+
+    });
+
+});
+
+it('should filter products by category', () => {
+
+    apiRequest('GET', API_ENDPOINTS.PRODUCT_CATEGORY('smartphones'))
+        .then((response) => {
+
+            validateStatusCode(response, 200);
+
+            expect(response.body).to.have.property('products');
+            expect(response.body.products).to.be.an('array');
+            expect(response.body.products.length).to.be.greaterThan(0);
+
+            response.body.products.forEach((product) => {
+                expect(product.category).to.equal('smartphones');
+            });
+
+        });
+});
+it('should retrieve products using pagination', () => {
+
+    apiRequest('GET', API_ENDPOINTS.PRODUCTS, null, {
+        qs: {
+            limit: 10,
+            skip: 10
+        }
+    }).then((response) => {
+
+        validateStatusCode(response, 200);
+
+        expect(response.body.products).to.be.an('array');
+        expect(response.body.products).to.have.length(10);
+
+        expect(response.body.limit).to.equal(10);
+        expect(response.body.skip).to.equal(10);
+        expect(response.body.total).to.be.greaterThan(10);
+
+    });
+
+});
 
 });
