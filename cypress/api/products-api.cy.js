@@ -3,8 +3,11 @@ import { API_ENDPOINTS } from './utils/apiEndpoints';
 import {
     validateStatusCode,
     validateContentType,
-    validateResponseTime
-} from './utils/apiValidators';
+    validateResponseTime,
+    validateProductSchema
+} 
+
+from './utils/apiValidators';
 
 describe('Products API Tests', () => {
 
@@ -21,6 +24,7 @@ describe('Products API Tests', () => {
            validateStatusCode(response, 200);
            validateContentType(response);
            validateResponseTime(response);
+           validateProductSchema(response.body);
 
             // Verify product details
             expect(response.body).to.have.property('id', 1);
@@ -67,9 +71,7 @@ it('should create a new product successfully', () => {
         expect(response.body).to.have.property('id');
 
     });
-
 });
-
 
 it('should update an existing product successfully', () => {
 
@@ -139,6 +141,9 @@ it('should search for products using a search query', () => {
 
         expect(response.body).to.have.property('products');
         expect(response.body.products).to.be.an('array');
+        response.body.products.forEach((product) => {
+        validateProductSchema(product);
+});
         expect(response.body.products.length).to.be.greaterThan(0);
 
         response.body.products.forEach((product) => {
@@ -156,9 +161,11 @@ it('should filter products by category', () => {
         .then((response) => {
 
             validateStatusCode(response, 200);
-
             expect(response.body).to.have.property('products');
             expect(response.body.products).to.be.an('array');
+            response.body.products.forEach((product) => {
+            validateProductSchema(product);
+});
             expect(response.body.products.length).to.be.greaterThan(0);
 
             response.body.products.forEach((product) => {
@@ -188,5 +195,80 @@ it('should retrieve products using pagination', () => {
     });
 
 });
+it('should reject login with invalid credentials', () => {
+
+    apiRequest('POST', API_ENDPOINTS.AUTH_LOGIN, {
+        username: 'emilys',
+        password: 'wrongpassword'
+    }, {
+        failOnStatusCode: false
+    }).then((response) => {
+
+        validateStatusCode(response, 400);
+
+        expect(response.body.message).to.equal('Invalid credentials');
+
+    });
+});
+
+it('should login successfully with valid credentials', () => {
+
+    apiRequest('POST', API_ENDPOINTS.AUTH_LOGIN, {
+        username: 'emilys',
+        password: 'emilyspass'
+    }).then((response) => {
+
+        validateStatusCode(response, 200);
+
+        expect(response.body.username).to.equal('emilys');
+
+        expect(response.body).to.have.property('accessToken');
+
+        expect(response.body).to.have.property('refreshToken');
+
+    });
+
+});
+
+it('should retrieve the authenticated user profile', () => {
+
+    apiRequest('POST', API_ENDPOINTS.AUTH_LOGIN, {
+        username: 'emilys',
+        password: 'emilyspass'
+    }).then((loginResponse) => {
+
+        const accessToken = loginResponse.body.accessToken;
+
+        apiRequest('GET', API_ENDPOINTS.AUTH_ME, null, {
+            headers: {
+                Authorization: `Bearer ${accessToken}`
+            }
+        }).then((response) => {
+
+            validateStatusCode(response, 200);
+
+            expect(response.body.username).to.equal('emilys');
+
+            expect(response.body).to.have.property('email');
+
+        });
+
+    });
+
+});
+
+it('should reject access to user profile without authentication', () => {
+
+    apiRequest('GET', API_ENDPOINTS.AUTH_ME, null, {
+        failOnStatusCode: false
+    }).then((response) => {
+
+        validateStatusCode(response, 401);
+
+    });
+
+});
+
+
 
 });
